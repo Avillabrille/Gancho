@@ -43,6 +43,11 @@ async function generate<T extends z.ZodType>(
     messages: [{ role: "user", content: user }],
   });
 
+  // Token counts only (no user content), to track cost per request in the server logs.
+  console.log(
+    `[usage] model=${response.model} in=${response.usage.input_tokens} out=${response.usage.output_tokens} stop=${response.stop_reason}`,
+  );
+
   if (response.stop_reason === "refusal") {
     throw new RefusalError("refusal");
   }
