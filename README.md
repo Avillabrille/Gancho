@@ -6,6 +6,8 @@ Gancho ayuda a creadores hispanohablantes a resolver la parte más difícil de u
 
 **Demo en vivo:** https://gancho-ia.vercel.app
 
+![Gancho: 10 ganchos evaluados para un video sobre pedir un aumento](docs/screenshot.png)
+
 *English summary at the end.*
 
 ## Cómo funciona
@@ -15,6 +17,10 @@ Gancho ayuda a creadores hispanohablantes a resolver la parte más difícil de u
 3. **Elige uno y obtén el guion:** escenas con marcas de tiempo, lo que dices, el texto en pantalla y lo que se ve, más el llamado a la acción, el caption y los hashtags. Puedes cambiar la duración (15, 30, 45 o 60 segundos) y copiar todo con un clic.
 
 > El puntaje es una estimación de la IA para comparar opciones, no una predicción de vistas.
+
+![Guion de 30 segundos generado a partir del gancho elegido](docs/guion.png)
+
+Si la audiencia menciona un país (por ejemplo, "jóvenes en México" o "en España"), Gancho usa las expresiones de ese país. Si no, escribe en español latinoamericano neutro.
 
 ## Por qué existe
 
@@ -74,6 +80,7 @@ Abre http://localhost:3000.
 
 ## Seguridad y costos
 
+- Costo medido con `claude-opus-5-5`: unos US$0.045 por tanda de ganchos y US$0.036 por guion (unos US$0.08 por uso completo). Cada petición registra sus tokens en los logs del servidor, sin guardar lo que escribe el usuario.
 - La clave de la API vive solo en el servidor; nunca llega al navegador ni está en este repositorio.
 - Las entradas se validan y se limitan en longitud antes de llamar al modelo.
 - Hay un límite por IP y un límite diario. Ojo: los contadores viven en la memoria de cada instancia del servidor, así que en hosting serverless son una protección básica, no un tope exacto. **El tope real de gasto es el límite mensual que configures en la Consola de Claude**, en la sección de límites de tu organización.
