@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gancho
 
-## Getting Started
+**Ganchos y guiones para videos cortos, en español.**
 
-First, run the development server:
+Gancho ayuda a creadores hispanohablantes a resolver la parte más difícil de un video corto: los primeros 3 segundos. Describes tu video, recibes 10 ganchos evaluados y, con un clic, un guion completo listo para grabar.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Demo en vivo:** DEMO_URL
+
+![Gancho: ganchos evaluados y guion con marcas de tiempo](docs/screenshot.png)
+
+*English summary at the end.*
+
+## Cómo funciona
+
+1. **Describe tu video:** tema, nicho, audiencia (opcional), plataforma (TikTok, Reels o Shorts) y tono.
+2. **Recibe 10 ganchos.** Cada uno usa una fórmula distinta (pregunta, dato sorprendente, error común, opinión contraria, historia...) y trae un puntaje del 1 al 10 con la razón en una frase.
+3. **Elige uno y obtén el guion:** escenas con marcas de tiempo, lo que dices, el texto en pantalla y lo que se ve, más el llamado a la acción, el caption y los hashtags. Puedes cambiar la duración (15, 30, 45 o 60 segundos) y copiar todo con un clic.
+
+> El puntaje es una estimación de la IA para comparar opciones, no una predicción de vistas.
+
+## Por qué existe
+
+La mayoría de las herramientas de IA para creadores están pensadas en inglés y traducen al español después. Los ganchos no se traducen bien: lo que detiene el scroll depende del idioma y de cómo se habla. Gancho escribe directamente en español conversacional, con reglas pensadas para video corto (máximo 18 palabras por gancho, unas 2.5 palabras por segundo en el guion) y sin promesas engañosas.
+
+## Tecnología
+
+- **Next.js 16** (App Router) + **TypeScript** + **Tailwind CSS v4**
+- **API de Claude** (`claude-opus-5-5`) con el SDK oficial `@anthropic-ai/sdk`
+- **Salidas estructuradas:** las respuestas se validan contra esquemas de Zod, así la interfaz siempre recibe JSON con la forma correcta.
+- **Respaldo ante rechazos:** si el modelo rechaza una petición, la API reintenta con un modelo de respaldo en la misma llamada.
+
+### Estructura
+
+```
+src/
+  app/
+    page.tsx              Página principal
+    api/hooks/route.ts    POST: genera 10 ganchos
+    api/guion/route.ts    POST: genera el guion para un gancho
+  components/
+    GanchoApp.tsx         Interfaz (componente de cliente)
+  lib/
+    prompts.ts            Prompts del sistema (en español)
+    schemas.ts            Esquemas Zod de entrada y salida
+    claude.ts             Llamadas a la API de Claude
+    handler.ts            Flujo común: límite, validación, errores
+    rate-limit.ts         Límite por IP y límite diario
+    mock.ts               Datos de ejemplo para GANCHO_MOCK=1
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Ejecutar en local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Necesitas Node.js 20 o superior.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone https://github.com/GITHUB_USER/gancho.git
+cd gancho
+npm install
+cp .env.example .env.local   # agrega tu ANTHROPIC_API_KEY
+npm run dev
+```
 
-## Learn More
+Abre http://localhost:3000.
 
-To learn more about Next.js, take a look at the following resources:
+**Sin clave de API:** pon `GANCHO_MOCK=1` en `.env.local` para ver la interfaz con datos de ejemplo.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Variables de entorno
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Obligatoria | Descripción |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Sí (salvo en modo de ejemplo) | Clave de la API de Claude |
+| `CLAUDE_MODEL` | No | Modelo a usar. Por defecto `claude-opus-5-5` |
+| `GANCHO_MOCK` | No | `1` para usar datos de ejemplo sin llamar a la API |
+| `PER_IP_LIMIT` | No | Peticiones por IP cada 10 minutos. Por defecto 8 |
+| `DAILY_REQUEST_LIMIT` | No | Peticiones totales por día. Por defecto 300 |
 
-## Deploy on Vercel
+## Seguridad y costos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- La clave de la API vive solo en el servidor; nunca llega al navegador ni está en este repositorio.
+- Las entradas se validan y se limitan en longitud antes de llamar al modelo.
+- Hay un límite por IP y un límite diario. Ojo: los contadores viven en la memoria de cada instancia del servidor, así que en hosting serverless son una protección básica, no un tope exacto. **El tope real de gasto es el límite mensual que configures en la Consola de Claude**, en la sección de límites de tu organización.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
+
+---
+
+## English summary
+
+**Gancho** ("hook" in Spanish) is a hook and script generator for Spanish-speaking short-form video creators (TikTok, Instagram Reels, YouTube Shorts).
+
+- Enter a topic, niche, audience, platform and tone, and get **10 hooks**, each using a different formula, with an AI-estimated 1-10 score and a one-line reason.
+- Pick one and get a **ready-to-record script**: timed scenes with voiceover, on-screen text and visuals, plus a call to action, caption and hashtags. Choose 15, 30, 45 or 60 seconds.
+- Built with Next.js 16, TypeScript, Tailwind CSS v4 and the Claude API (`claude-opus-5-5`), using structured outputs validated with Zod, server-side refusal fallback, input validation and basic per-IP and daily rate limits.
+- Run locally with `npm install && npm run dev`. Set `ANTHROPIC_API_KEY`, or `GANCHO_MOCK=1` to try the UI with sample data.
