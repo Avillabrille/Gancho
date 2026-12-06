@@ -4,7 +4,7 @@
 
 Gancho ayuda a creadores hispanohablantes a resolver la parte más difícil de un video corto: los primeros 3 segundos. Describes tu video, recibes 10 ganchos evaluados y, con un clic, un guion completo listo para grabar.
 
-**Demo en vivo:** en preparación.
+**Demo en vivo:** https://gancho-ia.vercel.app
 
 *English summary at the end.*
 
@@ -51,7 +51,7 @@ src/
 Necesitas Node.js 20 o superior.
 
 ```bash
-git clone https://github.com/Avillabrille/gancho.git
+git clone https://github.com/Avillabrille/Gancho.git
 cd gancho
 npm install
 cp .env.example .env.local   # agrega tu ANTHROPIC_API_KEY
@@ -90,5 +90,6 @@ MIT. Ver [LICENSE](LICENSE).
 
 - Enter a topic, niche, audience, platform and tone, and get **10 hooks**, each using a different formula, with an AI-estimated 1-10 score and a one-line reason.
 - Pick one and get a **ready-to-record script**: timed scenes with voiceover, on-screen text and visuals, plus a call to action, caption and hashtags. Choose 15, 30, 45 or 60 seconds.
+- Live demo: https://gancho-ia.vercel.app
 - Built with Next.js 16, TypeScript, Tailwind CSS v4 and the Claude API (`claude-opus-5-5`), using structured outputs validated with Zod, server-side refusal fallback, input validation and basic per-IP and daily rate limits.
 - Run locally with `npm install && npm run dev`. Set `ANTHROPIC_API_KEY`, or `GANCHO_MOCK=1` to try the UI with sample data.

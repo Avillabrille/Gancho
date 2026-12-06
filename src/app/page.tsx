@@ -8,7 +8,7 @@ export default function Home() {
           Gancho
         </span>
         <a
-          href="https://github.com/Avillabrille/gancho"
+          href="https://github.com/Avillabrille/Gancho"
           className="text-sm font-medium text-zinc-700 underline-offset-4 hover:underline dark:text-zinc-300"
         >
           Código en GitHub
