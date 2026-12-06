@@ -4,9 +4,7 @@
 
 Gancho ayuda a creadores hispanohablantes a resolver la parte más difícil de un video corto: los primeros 3 segundos. Describes tu video, recibes 10 ganchos evaluados y, con un clic, un guion completo listo para grabar.
 
-**Demo en vivo:** DEMO_URL
-
-![Gancho: ganchos evaluados y guion con marcas de tiempo](docs/screenshot.png)
+**Demo en vivo:** en preparación.
 
 *English summary at the end.*
 
@@ -53,7 +51,7 @@ src/
 Necesitas Node.js 20 o superior.
 
 ```bash
-git clone https://github.com/GITHUB_USER/gancho.git
+git clone https://github.com/Avillabrille/gancho.git
 cd gancho
 npm install
 cp .env.example .env.local   # agrega tu ANTHROPIC_API_KEY
